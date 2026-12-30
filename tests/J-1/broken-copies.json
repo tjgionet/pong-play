@@ -1,0 +1,128 @@
+[
+  {
+    "criterion": "J-1#1",
+    "path": "src/engine.ts",
+    "from": "const anyAngle = (g: Game) => (g.random() * 2 - 1) * FEEL.widest;",
+    "to": "const anyAngle = (g: Game) => g.random() * 0;"
+  },
+  {
+    "criterion": "J-1#2",
+    "path": "src/engine.ts",
+    "from": "winAt: 120",
+    "to": "winAt: 110"
+  },
+  {
+    "criterion": "J-1#2",
+    "path": "src/engine.ts",
+    "from": "g.over = \"won\"",
+    "to": "g.over = \"lost\""
+  },
+  {
+    "criterion": "J-1#3",
+    "path": "src/engine.ts",
+    "from": "y: down * b.way",
+    "to": "y: down * Math.cos((b.angle * Math.PI) / 180) * b.way"
+  },
+  {
+    "criterion": "J-1#4",
+    "path": "src/engine.ts",
+    "from": "Math.min(FEEL.steps, Math.floor(t / FEEL.stepEvery))",
+    "to": "(t / FEEL.stepEvery)"
+  },
+  {
+    "criterion": "J-1#4",
+    "path": "src/engine.ts",
+    "from": "steps: 5",
+    "to": "steps: 4"
+  },
+  {
+    "criterion": "J-1#5",
+    "path": "src/engine.ts",
+    "from": "widest: 45",
+    "to": "widest: 70"
+  },
+  {
+    "criterion": "J-1#5",
+    "path": "src/engine.ts",
+    "from": "b.way = 1; b.angle = anyAngle(g); }",
+    "to": "b.way = 1; b.angle = Math.abs(anyAngle(g)); }"
+  },
+  {
+    "criterion": "J-1#6",
+    "path": "src/engine.ts",
+    "from": "lives: 3 }",
+    "to": "lives: 4 }"
+  },
+  {
+    "criterion": "J-1#6",
+    "path": "src/engine.ts",
+    "from": "g.lives--;",
+    "to": ""
+  },
+  {
+    "criterion": "J-1#7",
+    "path": "src/engine.ts",
+    "from": "g.balls.length < 2 && g.random()",
+    "to": "g.balls.length < 4 && g.random()"
+  },
+  {
+    "criterion": "J-1#7",
+    "path": "src/engine.ts",
+    "from": "splitFrom: 90",
+    "to": "splitFrom: 60"
+  },
+  {
+    "criterion": "J-1#7",
+    "path": "src/engine.ts",
+    "from": "splitChance: 0.5",
+    "to": "splitChance: 0"
+  },
+  {
+    "criterion": "J-1#7",
+    "path": "src/engine.ts",
+    "from": "> BALL ** 2) continue;",
+    "to": "> -1) continue;"
+  },
+  {
+    "criterion": "J-1#8",
+    "path": "src/index.html",
+    "from": "width:min(100dvw,100dvh*2/3)",
+    "to": "width:400px"
+  },
+  {
+    "criterion": "J-1#8",
+    "path": "src/index.html",
+    "from": "width:min(100dvw,100dvh*2/3)",
+    "to": "width:100dvw"
+  },
+  {
+    "criterion": "J-1#9",
+    "path": "src/main.ts",
+    "from": "* COURT.w) / canvas.clientWidth",
+    "to": "* 0.5)"
+  },
+  {
+    "criterion": "J-1#9",
+    "path": "src/main.ts",
+    "from": "if (!e.repeat) {",
+    "to": "if (e.repeat) game.player = inCourt(game.player + sides[e.code]! * 10); else {"
+  },
+  {
+    "criterion": "J-1#9",
+    "path": "src/main.ts",
+    "from": "held.delete(e.code)",
+    "to": "void e"
+  },
+  {
+    "criterion": "J-1#10",
+    "path": "src/main.ts",
+    "from": "playing && !document.hidden",
+    "to": "playing"
+  },
+  {
+    "criterion": "J-1#11",
+    "path": "src/main.ts",
+    "from": "fireworks((now - ended) / 1000)",
+    "to": "0"
+  }
+]
