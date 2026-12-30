@@ -1,0 +1,9 @@
+{"op":"node","node":{"id":"enterprise/ER-001-C1","graph":"exploration","kind":"test","title":"enterprise/ER-001-C1","payload":{"mandate":"ER-001"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ER-003-C1","graph":"exploration","kind":"test","title":"enterprise/ER-003-C1","payload":{"mandate":"ER-003"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ADR-0009-C2","graph":"exploration","kind":"test","title":"enterprise/ADR-0009-C2","payload":{"mandate":"ADR-0009"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ADR-0022-C3","graph":"exploration","kind":"test","title":"enterprise/ADR-0022-C3","payload":{"mandate":"ADR-0022"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ADR-0022-C4","graph":"exploration","kind":"test","title":"enterprise/ADR-0022-C4","payload":{"mandate":"ADR-0022"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ADR-0024-C4","graph":"exploration","kind":"test","title":"enterprise/ADR-0024-C4","payload":{"mandate":"ADR-0024"},"status":"open"}}
+{"op":"node","node":{"id":"enterprise/ADR-0027-C2","graph":"exploration","kind":"test","title":"enterprise/ADR-0027-C2","payload":{"mandate":"ADR-0027"},"status":"open"}}
+{"op":"node","node":{"id":"tests/J-1/promises.test.ts","graph":"exploration","kind":"test","title":"tests/J-1/promises.test.ts","payload":{"job":"J-1"},"status":"open"}}
+{"op":"node","node":{"id":"tests/J-1/screen.spec.ts","graph":"exploration","kind":"test","title":"tests/J-1/screen.spec.ts","payload":{"job":"J-1"},"status":"open"}}
