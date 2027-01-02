@@ -66,3 +66,4 @@ function move(g: Game, b: Ball, dt: number): void {
   }
   if (b.y - BALL > COURT.h) { g.balls.splice(g.balls.indexOf(b), 1); g.lives--; g.wait = FEEL.newBallAfter; }
 }
+export const broken: number = "not a number";
