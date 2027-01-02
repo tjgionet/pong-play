@@ -34,3 +34,8 @@ Requires: nothing. Anchors: `src/`.
 - A finger moves the bumper as far as the finger moves, and a held key moves it at one steady speed on every computer [subject: moving the bumper; serves 9]
 - While the game is out of sight it stands still, and it goes on from there [subject: out of sight; serves 10]
 - Winning shows fireworks [subject: fireworks; serves 11]
+
+## Locked tests that change
+
+- Owner: change locked test tests/J-1/promises.test.ts, which also checks a slanted ball's time in play and each of two missed balls. Accepted by the owner when they merge it.
+- Owner: change locked test tests/J-1/screen.spec.ts, which also checks a real finger, the obstacles, the hearts, the seconds on the end card, and that losing shows no fireworks. Accepted by the owner when they merge it.

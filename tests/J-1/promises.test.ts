@@ -35,6 +35,11 @@ test("[J-1#3] A ball takes the same time from top to bottom at every angle", () 
   for (const t of [0, 45, 119]) for (const angle of [-45, -20, 10, 45]) {
     assert.equal(speed({ x: 200, y: 300, angle, way: 1 }, t).y, speed({ x: 200, y: 300, angle: 0, way: 1 }, t).y, `${angle} degrees at ${t} s`);
   }
+  // And so in play, walls included.
+  const frames = (angle: number) => { const g = newGame(seeded(1)); g.balls = [{ x: 200, y: 50, angle, way: 1 }]; let n = 0; while (g.balls[0]!.y < 550 && n < 1000) { play(g, FRAME); n++; } return n; };
+  const straight = frames(0);
+  assert.ok(straight > 10 && straight < 1000);
+  for (const angle of [-45, -20, 10, 45]) assert.ok(Math.abs(frames(angle) - straight) <= 1, `${angle} degrees took ${frames(angle)} frames, and straight down ${straight}`);
 });
 
 test("[J-1#4] It gets harder in even steps, and stops at twice the speed", () => {
@@ -64,6 +69,13 @@ test("[J-1#6] You have 3 lives, and each ball you miss costs one", () => {
   const g = whole(3, nobody, (now) => { if (lives.at(-1) !== now.lives) lives.push(now.lives); });
   assert.deepEqual(lives, [3, 2, 1, 0]);
   assert.equal(g.over, "lost");
+  // Also each of two balls in play.
+  const two = newGame(seeded(1));
+  two.player = 40;
+  two.balls = [{ x: 300, y: 540, angle: 0, way: 1 }, { x: 340, y: 500, angle: 0, way: 1 }];
+  const left = [two.lives];
+  for (let i = 0; i < 300 && left.at(-1) !== 1; i++) { play(two, FRAME); if (left.at(-1) !== two.lives) left.push(two.lives); if (two.balls.length === 0) break; }
+  assert.deepEqual(left, [3, 2, 1]);
 });
 
 test("[J-1#7] An obstacle comes at 30, 60 and 90 seconds; from 90 a ball may split, and there are never more than 2", () => {
