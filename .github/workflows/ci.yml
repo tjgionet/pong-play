@@ -102,3 +102,33 @@ jobs:
           path: test-report/
           if-no-files-found: ignore
           retention-days: 90
+
+  # GitHub requires this one before a merge by hand (factory J-274). The factory's gate reads the checks itself. It always
+  # runs, for GitHub takes a skipped check as passed.
+  merge:
+    name: merge
+    needs: [test, typecheck]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.18"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        # A check that failed early left no report; the script then says so.
+        continue-on-error: true
+        with:
+          pattern: "{test-report,typecheck-report}"
+          merge-multiple: true
+          path: reports
+      - name: May this be merged?
+        if: github.event_name == 'pull_request'
+        env:
+          TEST: ${{ needs.test.result }}
+          TYPECHECK: ${{ needs.typecheck.result }}
+        run: node .github/may-merge.mjs
