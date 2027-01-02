@@ -124,5 +124,47 @@
     "path": "src/main.ts",
     "from": "fireworks((now - ended) / 1000)",
     "to": "0"
+  },
+  {
+    "criterion": "J-1#3",
+    "path": "src/engine.ts",
+    "from": "b.y += v.y * dt;",
+    "to": "b.y += v.y * dt * Math.cos((b.angle * Math.PI) / 180);"
+  },
+  {
+    "criterion": "J-1#6",
+    "path": "src/engine.ts",
+    "from": "g.lives--;",
+    "to": "if (g.balls.length === 0) g.lives--;"
+  },
+  {
+    "criterion": "J-1#8",
+    "path": "src/main.ts",
+    "from": "of obstaclesAt(game.t)",
+    "to": "of obstaclesAt(0)"
+  },
+  {
+    "criterion": "J-1#8",
+    "path": "src/main.ts",
+    "from": "n < game.lives",
+    "to": "n < 3"
+  },
+  {
+    "criterion": "J-1#9",
+    "path": "src/index.html",
+    "from": ";touch-action:none;",
+    "to": ";"
+  },
+  {
+    "criterion": "J-1#11",
+    "path": "src/main.ts",
+    "from": "`${score(game)} seconds`",
+    "to": "`${score(game) + 5} seconds`"
+  },
+  {
+    "criterion": "J-1#11",
+    "path": "src/main.ts",
+    "from": "if (game.over === \"won\") fireworks",
+    "to": "if (game.over !== \"\") fireworks"
   }
 ]
